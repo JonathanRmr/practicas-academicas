@@ -1,5 +1,6 @@
 package com.uptc.practicas_academicas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -38,5 +39,6 @@ public class Empresa {
     private String sector;
     
     @ManyToMany(mappedBy = "empresas")
+    @JsonIgnoreProperties("empresas")
     private List<Practica> practicas = new ArrayList<>();
 }

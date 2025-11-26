@@ -1,5 +1,6 @@
 package com.uptc.practicas_academicas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -35,5 +36,6 @@ public class Docente {
     private String telefono;
     
     @OneToMany(mappedBy = "docente", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnoreProperties("docente")
     private List<Practica> practicas = new ArrayList<>();
 }

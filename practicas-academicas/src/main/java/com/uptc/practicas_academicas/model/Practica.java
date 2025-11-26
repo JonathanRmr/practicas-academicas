@@ -1,5 +1,6 @@
 package com.uptc.practicas_academicas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -37,10 +38,12 @@ public class Practica {
     
     @ManyToOne
     @JoinColumn(name = "docente_id", nullable = false)
+    @JsonIgnoreProperties("practicas")
     private Docente docente;
     
     @ManyToOne
     @JoinColumn(name = "curso_id", nullable = false)
+    @JsonIgnoreProperties("practicas")
     private Curso curso;
     
     @ManyToMany
@@ -49,8 +52,10 @@ public class Practica {
         joinColumns = @JoinColumn(name = "practica_id"),
         inverseJoinColumns = @JoinColumn(name = "empresa_id")
     )
+    @JsonIgnoreProperties("practicas")
     private List<Empresa> empresas = new ArrayList<>();
     
     @OneToMany(mappedBy = "practica", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnoreProperties("practica")
     private List<PracticaEstudiante> practicasEstudiante = new ArrayList<>();
 }

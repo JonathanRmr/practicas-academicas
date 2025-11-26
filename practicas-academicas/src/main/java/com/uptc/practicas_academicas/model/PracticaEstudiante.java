@@ -1,5 +1,6 @@
 package com.uptc.practicas_academicas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,10 +19,12 @@ public class PracticaEstudiante {
     
     @ManyToOne
     @JoinColumn(name = "practica_id", nullable = false)
+    @JsonIgnoreProperties("practicasEstudiante")
     private Practica practica;
     
     @ManyToOne
     @JoinColumn(name = "estudiante_id", nullable = false)
+    @JsonIgnoreProperties("practicasEstudiante")
     private Estudiante estudiante;
     
     @Column(nullable = false)
